@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block container %}
+
+<style>
+    #header {
+        background: #222 !important;
+    }
+
+    #header #logo img {
+        filter: none !important;
+    }
+
+    #header .nav-menu a {
+        color: #fff !important;
+    }
+
+    #header .header-top {
+        background: #222 !important;
+    }
+
+    #header .main-menu {
+        background: #222 !important;
+    }
+</style>
+
+<section class="section-gap">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                <div class="single-price">
+                    <h2>Book Your Tour</h2>
+
+                    <h4>{{ tour.title }}</h4>
+
+                    <p>{{ tour.description }}</p>
+
+                    <p>
+                        Price per person:
+                        ${{ tour.price|floatformat:0 }}
+                    </p>
+
+                    <p>Available capacity:
+                    {{ tour.remaining_capacity }}</p>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <button type="submit" class="price-btn">
+                            Submit Booking
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

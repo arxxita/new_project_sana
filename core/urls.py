@@ -22,7 +22,8 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include("website.urls")),
-    path('', include("blog.urls"))
+    path('', include("blog.urls")),
+    path('tours/', include('tours.urls')),
 ]
 
 #Bahram explaine
